@@ -16,11 +16,13 @@ LINE = (
 
 
 def main() -> None:
-    assert 1 <= len(LINE) <= 280, len(LINE)
+    line = LINE.strip()
+    if not 1 <= len(line) <= 280:
+        raise ValueError(f"entry line is {len(line)} characters, limit is 280")
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "entry.txt").write_text(LINE, encoding="utf-8")
-    print(LINE)
+    (out_dir / "entry.txt").write_text(line, encoding="utf-8")
+    print(line)
 
 
 if __name__ == "__main__":
